@@ -170,7 +170,7 @@ enum TraceCommands {
         json: bool,
     },
 
-    /// Generate Causal Failure Transition Graph (TJ Sweet / Graph-RAG style)
+    /// Generate Causal Failure Transition Graph (TideOS Bayesian Graph-RAG)
     Graph {
         /// Workspace root containing `Tools/agent-harness/{runs,logs}`
         #[arg(long, default_value = ".")]
@@ -216,7 +216,7 @@ enum TraceCommands {
         json: bool,
     },
 
-    /// Export execution trace tree (Harrison Chase / `LangSmith` style)
+    /// Export execution trace tree (TideOS Trajectory Tree)
     Tree {
         /// Workspace root containing `Tools/agent-harness/{runs,logs}`
         #[arg(long, default_value = ".")]

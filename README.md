@@ -10,7 +10,7 @@
 [![Rust: 2021 / 1.82+](https://img.shields.io/badge/Rust-2021%20%2F%201.82%2B-orange.svg)](Cargo.toml)
 [![Zero-FFI](https://img.shields.io/badge/Dependencies-Zero--FFI%20Pure%20Rust-purple.svg)](Cargo.toml)
 
-[Quickstart](#60-second-quickstart) • [Core Capabilities](#core-capabilities-architected-for-real-agent-engineers) • [Architecture](#architecture) • [OpenTelemetry](#6-opentelemetry--openinference-export-chase--langsmith-ready) • [Dynamic Memory Store](#3-dynamic-bayesian-causal-graph--persistence-sweet--orneryd-ready) • [Contributing](CONTRIBUTING.md)
+[Quickstart](#60-second-quickstart) • [Core Capabilities](#core-capabilities-architected-for-real-agent-engineers) • [Architecture](#architecture) • [OpenTelemetry](#6-opentelemetry--openinference-export) • [Dynamic Memory Store](#3-dynamic-bayesian-causal-graph--persistence) • [The Complete TideOS Eval Kit](#the-complete-tideos-eval-kit) • [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -46,7 +46,7 @@ Most AI evaluation frameworks rely on LLM-as-a-judge prompts that suffer from no
 
 ## Core Capabilities (Architected for Real Agent Engineers)
 
-### 1. Poltergeist-Style Loop Watcher (Steinberger-Ready)
+### 1. Zero-Overhead Loop Sentinel Watcher (TideOS Real-Time Sentinel)
 Autonomous CLI agents running in parallel grids can spiral into runaway repair loops, burning CPU and tokens. `reval watch` runs a zero-overhead sentinel watcher over harness logs and terminal sessions. Using OS-level directory metadata notification handles (NTFS `ReadDirectoryChangesW`, APFS `kqueue`, Linux `inotify`), background CPU utilization stays at absolute zero and checks benchmark in under 50 microseconds even across 50,000-file repositories.
 
 The instant a loop cascade or circuit breaker is breached, it sounds an audible terminal bell (`\x07`) and prints an immediate high-visibility alert:
@@ -81,8 +81,8 @@ reval mcp --root .
 - **Tools**: `reval_check_gate`, `reval_analyze_traces`, `reval_get_lessons`, `reval_query_graph`, `reval_repo_hygiene`.
 - **Resources**: `reval://metrics/top3`, `reval://graph/causal`, `reval://graph/dynamic`, `reval://lessons/latest`.
 
-### 3. Dynamic Bayesian Causal Graph & Persistence (Sweet / `orneryd`-Ready)
-Instead of treating failure modes as flat static buckets, `reval trace graph` constructs a directed causal graph (Graph-RAG style) linking open-code precursor warnings (such as `LINT-RATCHET` and `STREAM-DISCONNECT`) to downstream cascade events (`loop_cascade`, `premature_kill`).
+### 3. Dynamic Bayesian Causal Graph & Persistence (TideOS Graph-RAG Engine)
+Instead of treating failure modes as flat static buckets, `reval trace graph` constructs a directed causal graph linking open-code precursor warnings (such as `LINT-RATCHET` and `STREAM-DISCONNECT`) to downstream cascade events (`loop_cascade`, `premature_kill`).
 
 In v0.2.0, the graph store supports dynamic disk persistence with incremental Bayesian updating. Edge weights calculate posterior transition probabilities, 95% credible intervals, and Bayesian confidence scores:
 
@@ -100,7 +100,7 @@ flowchart LR
     STREAM_DISCONNECT_ABORT["STREAM-DISCONNECT-ABORT"] -->|n=10, P=9.1% [5.4%, 12.8%]| premature_kill["premature_kill"]
 ```
 
-### 4. Proactive Lessons Learned for Agent Memory (Mimir / NornicDB)
+### 4. Proactive Lessons Learned for Agent Memory (TideOS Persistent Memory Store)
 Before an agent attempts a task, it can query historical lessons learned with exact Bayesian probabilities and confidence scores:
 
 ```bash
@@ -113,14 +113,14 @@ reval trace lessons vitest --db fixtures/causal_graph.json
    Rule: Run narrowest single test file while iterating; isolate Postgres advisory-lock fixtures per test.
 ```
 
-### 5. Execution Trace Tree and Visual Dashboard (Chase / LangSmith-Ready)
+### 5. Execution Trace Tree and Visual Dashboard (TideOS Trajectory Explorer)
 `reval trace tree` aggregates multi-agent trajectories into an interactive, self-contained HTML dashboard with search filtering, collapsible nodes, and error badges:
 
 ```bash
 reval trace tree --html fixtures/tree.html
 ```
 
-### 6. OpenTelemetry & OpenInference Export (Chase / LangSmith-Ready)
+### 6. OpenTelemetry & OpenInference Export (TideOS Telemetry Bridge)
 For team workflows and cloud observability, `reval trace export` outputs standard OpenTelemetry ResourceSpans JSON (`traces.otel.json`) and `traces.openinference.jsonl`:
 
 ```bash
@@ -271,6 +271,23 @@ reval/
     └── hygiene/             # Static repo health checks
         └── checks.rs        # .env leaks, lockfile conflicts, dangling skills
 ```
+
+---
+
+## The Complete TideOS Eval Kit
+
+`reval` is Tool 1 in The Complete TideOS Eval Kit:
+
+| # | Tool | Crate | Release Binary | Core Responsibility |
+|---|---|---|---|---|
+| **1** | **`reval`** | `reval` | `2.07 MB` | **Trace Error Analysis, Gating & MCP Server** |
+| **2** | **`gild`** | `gild` | `2.46 MB` | **Golden Dataset Governance & Stratification** |
+| **3** | **`tessel`** | `tessel-eval` | `1.97 MB` | **Combinatorial Synthetic Scenario Generator** |
+| **4** | **`assay`** | `assay-eval` | `2.09 MB` | **Deterministic Assertions First & In-Memory RLS** |
+| **5** | **`tide-rill`** | `tide-rill` | `1.54 MB` | **Offline Retrieval Quality & Answer Faithfulness** |
+| **6** | **`keel`** | `keel-eval` | `1.91 MB` | **Agent Trajectory Alignment & Step Efficiency (14 vs 3 calls)** |
+| **7** | **`temper`** | `temper-eval` | `0.89 MB` | **Multi-Trial Reliability (pass@k vs pass^k at Real Temperature)** |
+| **8** | **`parley`** | `parley-eval` | `1.77 MB` | **Simulated Users for Multi-Turn State, Memory & Policy Evals** |
 
 ---
 
